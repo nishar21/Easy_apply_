@@ -1,0 +1,352 @@
+/* Color Palette */
+:root {
+  --primary-red: #ef4444; 
+  --white: #ffffff;      
+  --milky-white: #f0f0f0; 
+  --light-gray: #e0e0e0; 
+  --dark-text: #333333;  
+  --placeholder-text: #999999; 
+}
+
+/* Global Styles & Body Background */
+body {
+  margin: 0;
+  /* font-family: 'Inter', sans-serif; 
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--milky-white); 
+  
+  display: flex;
+  flex-direction: column; */
+}
+
+/* App Container */
+.app-container1 {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Make sure the container fills the viewport */
+  background: linear-gradient(135deg, var(--milky-white) 0%, var(--light-gray) 100%); /* Subtle gradient background */
+  background-image: url('signn.jpg');
+  margin: 0;
+}
+
+/* Navbar */
+.navbar1 {
+  background-color: var(--primary-red);
+  padding: 1rem 2rem;
+  color: var(--white);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.navbar-brand1 {
+  font-size: 1.8rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.navbar-links1 .navbar-link1 {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-links1 .navbar-link1:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Signup Section */
+.signup-section1 {
+  flex-grow: 1; /* Allows the section to take up available space */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  /* background-color: var(--milky-white); Ensure this section has a milky background */
+  background-image: url('sign11.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Signup Card */
+.signup-card1 {
+  background-color: rgba(220, 220, 220, 0.684);
+
+  padding: 2.5rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 800px; /* Increased max-width to accommodate two columns better */
+  box-sizing: border-box;
+  animation: fadeIn 0.5s ease-out;
+  border: 1px solid var(--light-gray);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.signup-title1 {
+  font-size: 2.2rem;
+  color: #ff0000; /* Make the inside of the text transparent */
+  -webkit-text-stroke: 1.5px  rgba(0, 0, 0, 0.245); /* White border: width and color */
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  /* Add a fallback for other browsers, though -webkit-text-stroke is most effective */
+  /* For Firefox, you might see some partial support with `text-stroke` directly, but it's not as robust. */
+  /* text-stroke: 1.5px white; */
+}
+
+/* Signup Form */
+.signup-form1 {
+  display: flex; /* Enable flexbox for the form */
+  flex-wrap: wrap; /* Allow items to wrap to the next line */
+  gap: 1.5rem; /* Space between form field groups */
+}
+
+.signup-form1 > div {
+  /* Each div containing a label and input */
+  flex: 1 1 calc(50% - 0.75rem); /* Default to two columns on larger screens */
+  box-sizing: border-box; /* Include padding in element's total width and height */
+  margin-bottom: 0; /* Remove default margin-bottom from previous rule */
+}
+
+/* Ensure the last element doesn't take full width if it's odd */
+/* This can be adjusted if you want the last item to always be full width */
+.signup-form1 > div:last-child:nth-last-child(odd) {
+    flex: 1 1 100%; /* Make the last odd item take full width */
+}
+
+
+.form-label1 {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--dark-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-input1,
+.form-select1 {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--light-gray);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--dark-text);
+  background-color: var(--milky-white);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box; /* Include padding in element's total width and height */
+}
+
+.form-input1::placeholder {
+  color: var(--placeholder-text);
+}
+
+.form-input1:focus,
+.form-select1:focus {
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2); /* Focus ring */
+  outline: none;
+}
+
+.form-select1 {
+  appearance: none; /* Remove default select arrow */
+  -webkit-appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%23ef4444" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.2em;
+  cursor: pointer;
+}
+
+/* Login Link */
+.login-link-container1 {
+  text-align: center;
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  color: var(--dark-text);
+  flex: 1 1 100%; /* Ensure this takes full width in the flex container */
+}
+
+.login-link-text1 {
+  color: var(--dark-text);
+}
+
+.login-link {
+  color: var(--primary-red);
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 0.3rem;
+  transition: color 0.3s ease;
+}
+
+.login-link:hover {
+  color: #d32f2f;
+  text-decoration: underline;
+}
+
+/* File Upload Styles */
+.file-upload-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.file-input {
+  display: none; /* Hide the default file input */
+}
+
+.file-upload-btn {
+  background-color: var(--primary-red);
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+  white-space: nowrap;
+}
+
+.file-upload-btn:hover {
+  background-color: #d32f2f;
+}
+
+.file-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--dark-text);
+  font-size: 0.9rem;
+  padding: 0.7rem 0;
+}
+
+.file-format-hint {
+  color: var(--placeholder-text);
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+/* Signup Button */
+.signup-button1 {
+  width: 100%;
+  padding: 1rem;
+  background-color: var(--primary-red);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);
+  flex: 1 1 100%; /* Ensure this takes full width in the flex container */
+}
+
+.signup-button1:hover {
+  background-color: darken(var(--primary-red), 10%); /* Slightly darker red on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+}
+
+.signup-button1:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar1 {
+    padding: 1rem 1rem;
+  }
+
+  .navbar-brand1 {
+    font-size: 1.5rem;
+  }
+
+  .navbar-links1 .navbar-link1 {
+    font-size: 1rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .signup-card1 {
+    padding: 1.5rem;
+    margin: 1rem; /* Add margin for smaller screens */
+    max-width: 90%; /* Adjust max-width for tablets */
+  }
+
+  .signup-title1 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .signup-form1 > div {
+    flex: 1 1 100%; /* Force single column on tablets */
+  }
+
+  .form-label1 {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-input1,
+  .form-select1 {
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+  }
+
+  .signup-button1 {
+    padding: 0.9rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar1 {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .navbar-links1 {
+    margin-top: 0.5rem;
+  }
+
+  .signup-section1 {
+    padding: 1rem;
+  }
+
+  .signup-card1 {
+    padding: 1rem;
+    max-width: 95%; /* Adjust max-width for mobile */
+  }
+
+  .signup-title1 {
+    font-size: 1.5rem;
+  }
+
+  .signup-form1 > div {
+    flex: 1 1 100%; /* Ensure single column on mobile */
+  }
+}

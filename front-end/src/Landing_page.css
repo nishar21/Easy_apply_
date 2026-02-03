@@ -1,0 +1,558 @@
+/* Import Google Fonts (Optional but Recommended for better typography) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&display=swap');
+
+/* --- Global Styles & Resets --- */
+:root {
+    --primary-color: #ef4444; /* The vibrant red/orange */
+    --light-text: #ffffff; 
+    --background-light: #ffffff;
+    --background-dark-overlay: rgba(239, 68, 68, 0.7); /* Red overlay for hero, slightly transparent */
+    --border-color: rgba(239, 68, 68, 0.3); /* Transparent red for borders */
+    --font-primary: 'Poppins', sans-serif;
+    --font-secondary: 'Roboto', sans-serif;
+}
+
+/* html {
+    scroll-behavior: smooth;
+}
+*/
+/* body {
+    font-family: var(--font-primary);
+    /* line-height: 1.6; 
+    color: var(--primary-color);
+    background-color: var(--background-light);
+    margin: 0px;
+}  */
+
+/* a {
+    text-decoration: none;
+    color: inherit;
+}*/
+
+.overall6 {
+    /* width: 100%;
+    min-height: 100vh; */
+    display: flex;
+    flex-direction: column;
+    /* overflow-x: hidden;  */
+} 
+
+.app-container6 {
+    width: 100%;
+    /* margin-left: -10; Removed or fixed this if it's an issue */
+    /* If margin-left: -10 is meant to be -10px, use units: */
+    margin-left: -10px; 
+    display: flex;
+    flex-direction: column;
+    min-height: 97vh; /* Changed to min-height for better adaptability */
+}
+
+/* --- Navbar --- */
+.navbar6 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem; /* Increased padding */
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); /* Subtle grey shadow */
+    position: sticky; /* Sticky navbar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Ensure it stays on top */
+}
+
+.navbar-brand6 {
+    font-family: var(--font-primary);
+    font-weight: 700; /* Bolder font for brand */
+    font-size: 2rem; /* Larger brand name */
+    color: var(--primary-color);
+}
+
+.navbar-links6 {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem; /* Space between links */
+}
+
+.navbar-link6,
+.navbar-link61 {
+    font-family: var(--font-secondary);
+    font-size: 1.05rem;
+    color: var(--primary-color); /* Links are in the primary red */
+    transition: color 0.3s ease, transform 0.3s ease; /* Smooth transition for hover */
+    cursor: pointer;
+}
+
+.navbar-link6:hover {
+    color: rgba(239, 68, 68, 0.7); /* Slightly faded red on hover */
+    transform: translateY(-2px); /* Slight lift on hover */
+}
+
+.navbar-link61 {
+    background-color: var(--primary-color);
+    color: var(--light-text);
+    padding: 0.75rem 1.5rem; /* Larger padding for signup button */
+    border-radius: 5px; /* Rounded corners */
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.navbar-link61:hover {
+    background-color: rgba(239, 68, 68, 0.8); /* Slightly darker red on hover */
+    transform: translateY(-2px);
+}
+
+.menu6 {
+    /* Hidden by default on desktop */
+    font-size: 0rem;
+    cursor: pointer;
+    /* Menu icon in primary red */
+}
+
+@media(max-width: 600px) {
+    .menu6{
+        font-size: 150%; 
+        margin-right: 50%;
+        color: #ef4444;
+    }
+}
+
+
+/* --- Mobile Menu Overlay --- */
+/* Initially hidden */
+.mobile-menu-overlay6 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Dim background */
+    display: none; /* Changed to none by default */
+    justify-content: flex-end; /* Push menu to the right */
+    z-index: 1001; /* Above navbar */
+    animation: fadeIn 0.3s ease-out; /* Smooth fade in */
+}
+
+/* This class would be added by JavaScript to show the overlay */
+.mobile-menu-overlay6.active {
+    display: flex; /* Show when active */
+}
+
+.mobile-menu-content6 {
+    background-color: var(--background-light);
+    height: 100%;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Align links to the left */
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    transform: translateX(100%); /* Start off-screen */
+    transition: transform 0.3s ease-out; /* Smooth slide transition */
+}
+
+/* When overlay is active, slide content in */
+.mobile-menu-overlay6.active .mobile-menu-content6 {
+    transform: translateX(0);
+}
+
+.close-menu-btn6 {
+    align-self: flex-end; /* Push close button to top right */
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: var(--primary-color); /* Close button in primary red */
+    cursor: pointer;
+    padding: 0 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+.close-menu-btn6:hover {
+    transform: rotate(90deg);
+}
+
+.mobile-navbar-link6 {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    color: var(--primary-color); /* Mobile links in primary red */
+    padding: 1rem 0;
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color); /* Separator in transparent red */
+    transition: background-color 0.2s ease;
+}
+
+.mobile-navbar-link6:last-child {
+    border-bottom: none;
+}
+
+.mobile-navbar-link6:hover {
+    background-color: rgba(239, 68, 68, 0.1); /* Subtle red tint on hover */
+}
+
+/* --- Responsive Design (Media Queries) --- */
+
+/* Base desktop styles (no media query needed, it's the default) */
+
+/* Large tablets and small laptops */
+@media (max-width: 992px) {
+    /* ... existing styles for 992px ... */
+
+    .mobile-menu-content6 {
+        /* On larger mobile/tablet, let's make it a bit wider than 30% to look better */
+        width: 40%; /* Example: 40% on larger tablets */ /* Still cap it at a reasonable max-width */
+        height: 40%;
+        gap: 1%;
+        font-size: 10px;
+        margin-top: 10%;
+        border-radius: 30px;
+        padding-top: 0;
+    }
+    .mobile-navbar-link6{
+        padding: 0;
+        margin: 0;
+        height: 5%;
+    }
+
+}
+
+/* Tablets and larger phones */
+@media (max-width: 600px) {
+    /* ... existing styles for 600px ... */
+
+    .mobile-menu-content6 {
+        /* For typical mobile phones, make it 30% as requested */
+        width: 30%; /* This is your requested 30% */
+        height: 30%;
+    }
+}
+
+/* Smaller phones */
+@media (max-width: 480px) {
+    /* ... existing styles for 480px ... */
+
+    .mobile-menu-content6 {
+        /* On very small phones, 30% might be too small. Increase it slightly. */
+        width: 50%; /* Example: Make it 50% on very small screens */
+        height: 30%;
+        max-width: 200px; /* Cap it */
+        min-width: unset; /* Let it shrink if needed */
+    }
+}
+
+
+.close-menu-btn6 {
+    align-self: flex-end; /* Push close button to top right */
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    color: var(--primary-color); /* Close button in primary red */
+    cursor: pointer;
+    padding: 0 0.5rem;
+    transition: transform 0.2s ease;
+}
+
+.close-menu-btn6:hover {
+    transform: rotate(90deg);
+}
+
+.mobile-navbar-link6 {
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    color: var(--primary-color); /* Mobile links in primary red */
+    padding: 1rem 0;
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color); /* Separator in transparent red */
+    transition: background-color 0.2s ease;
+}
+
+.mobile-navbar-link6:last-child {
+    border-bottom: none;
+}
+
+.mobile-navbar-link6:hover {
+    background-color: rgba(239, 68, 68, 0.1); /* Subtle red tint on hover */
+}
+
+/* --- Hero Section --- */
+.hero-section6 {
+    position: relative;
+    width: 100%;
+    min-height: calc(100vh - 70px); /* Adjusted to reduce gap and consider navbar height */
+    background: url('./college2.png') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2rem; /* Padding for content */
+    text-align: center;
+    color: var(--light-text); /* Hero text is white */
+    overflow: hidden; /* Ensure content doesn't overflow */
+    /* margin-top: -5%; Removed this as it can cause layout issues with sticky nav and min-height calc */
+}
+
+.hero-overlay6 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(50, 46, 46); /* Red overlay for text readability */
+    opacity: 60%;
+    z-index: 1;
+}
+
+.hero-content6 {
+    position: relative;
+    z-index: 2; /* Ensure content is above overlay */
+    max-width: 900px; /* Limit content width */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem; /* Space between elements */
+    margin: 0;
+}
+
+.image-showcase-section6 {
+    display: flex;
+    gap: 2rem; /* Space between image cards */
+    margin: 0; /* Space below this section */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    justify-content: center; /* Center items when wrapped */
+    padding: 2rem; /* Add some padding to this section */
+}
+
+.college-image6,
+.degree-image6 {
+    background-color: rgb(255 255 255 / 2%); /*Slightly transparent white background */
+    backdrop-filter: blur(5px); 
+    border: 1px solid rgba(255, 255, 255, 0.5); /* Stronger white border */
+    border-radius: 15px; /* More rounded corners */
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: var(--light-text); /* Text on cards is white */
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Smooth transition for hover */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Subtle shadow */
+    width: 250px; /* Fixed width for cards - IMPORTANT FOR YOUR REQUEST */
+    text-align: center;
+    /* Added min-width and max-width for better control */
+    min-width: 200px; 
+    max-width: 100%; /* Ensure it doesn't overflow on small screens */
+    box-sizing: border-box; /* Include padding/border in width calculation */
+}
+
+.college-image6:hover,
+.degree-image6:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-5px) scale(1.02); /* Lift and slightly enlarge on hover */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.col-image6 {
+    width: 60%; /* Adjust icon size */
+    height: 80%;
+    object-fit: contain;
+    /* Since we only have #ef4444 and white, we can try to filter the images */
+    /* This might not work perfectly depending on the original image colors */
+    /* Alternatively, ensure your original images are white or grayscale */
+    /* filter: invert(100%) brightness(100%) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3)); Makes images white if they are dark, adds shadow */
+}
+
+.hero-title6 {
+    font-family: var(--font-primary);
+    font-size: 3.5rem; /* Larger title */
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4); /* Text shadow for better readability */
+}
+
+.hero-description6 {
+    font-family: var(--font-secondary);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    max-width: 700px;
+    margin: 0rem;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.hero-buttons6 {
+    display: flex;
+    gap: 1.5rem; /* Space between buttons */
+    flex-wrap: wrap; /* Allow buttons to wrap */
+    justify-content: center;
+}
+
+.btn-get-started6,
+.btn-apply-exams6 {
+    font-family: var(--font-primary);
+    padding: 1rem 2.5rem; /* Generous padding */
+    border-radius: 8px; /* More rounded buttons */
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none; /* Remove default border */
+}
+
+.btn-get-started6:hover {
+    background-color: rgba(255, 255, 255, 0.8); /* Slightly transparent white on hover */
+    transform: translateY(-3px); /* Lift on hover */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-apply-exams6 {
+    background-color: transparent;
+    color: var(--light-text);
+    border: 2px solid var(--light-text); /* Outline button in white */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-apply-exams6:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Subtle white fill on hover */
+    border-color: var(--primary-color); /* Change border to red on hover */
+    color: var(--primary-color); /* Change text to red on hover */
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+
+/* --- Responsive Design (Media Queries) --- */
+
+/* Base desktop styles (no media query needed, it's the default) */
+
+/* Large tablets and small laptops */
+@media (max-width: 992px) {
+    .navbar6 {
+        padding: 1.2rem 1.5rem;
+    }
+    .navbar-links6 {
+        gap: 1.2rem;
+    }
+    .hero-title6 {
+        font-size: 2.8rem;
+    }
+    .hero-description6 {
+        font-size: 1.1rem;
+    }
+    .btn-get-started6,
+    .btn-apply-exams6 {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+    }
+    .image-showcase-section6 {
+        gap: 1.5rem;
+    }
+    .college-image6,
+    .degree-image6 {
+        width: 220px; /* Slightly smaller for these screens */
+        font-size: 1rem;
+    }
+    .col-image6 {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* Tablets and larger phones (This is where the menu typically appears) */
+/* The key for your request: we need to find a breakpoint where the card images
+   start behaving like they are 'less than 300px' wide.
+   Since the cards are 250px fixed width + padding, a viewport width that forces
+   them to stack or be constrained will make them effectively 'less than 300px'.
+   Let's target a breakpoint where two 250px cards (plus gaps) can no longer fit side-by-side.
+   (250px * 2) + (2rem gap * 2 sides) = 500px + approx 64px = 564px.
+   So, if we want the menu to appear *before* the image cards become single-column,
+   we might adjust the breakpoint. Let's try 600px.
+*/
+@media (max-width: 600px) { /* Changed from 768px to 600px */
+    .navbar-link6 {
+        display: none; /* Hide desktop links */
+    }
+    .navbar-link61{
+        display: none;
+    }
+    .navbar6 {
+        justify-content: space-between; /* Brand and menu icon on ends */
+    }
+    .hero-section6 {
+        padding: 3rem 1.5rem;
+        min-height: 80vh; /* Adjust height for smaller screens */
+    }
+    .hero-title6 {
+        font-size: 2.2rem;
+    }
+    .hero-description6 {
+        font-size: 1rem;
+    }
+    .hero-buttons6 {
+        flex-direction: column; /* Stack buttons vertically */
+        gap: 1rem;
+    }
+    .btn-get-started6,
+    .btn-apply-exams6 {
+        width: 80%; /* Make buttons wider */
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    .image-showcase-section6 {
+        flex-direction: column; /* Stack image cards vertically */
+        gap: 1.5rem;
+        align-items: center; /* Center stacked cards */
+        padding: 1.5rem; /* Adjust padding for smaller screens */
+    }
+    .college-image6,
+    .degree-image6 {
+        width: 80%; /* Adjust width for better mobile fit */
+        max-width: 300px; /* Ensure they don't get too wide, but can shrink */
+        min-width: unset; /* Allow it to shrink below 200px if needed on very small screens */
+        padding: 1rem; /* Adjust padding */
+    }
+}
+
+/* Smaller phones */
+@media (max-width: 480px) {
+    .navbar-brand6 {
+        font-size: 1.5rem;
+    }
+    .navbar6 {
+        padding: 1rem;
+    }
+    .hero-title6 {
+        font-size: 1.8rem;
+    }
+    .hero-description6 {
+        font-size: 0.9rem;
+    }
+    .mobile-menu-content6 {
+        width: 85%; /* Make mobile menu wider on very small screens */
+    }
+    .mobile-navbar-link6 {
+        font-size: 1.2rem;
+    }
+}

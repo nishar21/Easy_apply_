@@ -1,0 +1,225 @@
+/* Base styles for the login page */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6; /* Light background */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header styles */
+.login-app-container2{
+  background-image: url('signn.jpg'); /* This image URL should be replaced with a valid path */
+  background-repeat: no-repeat;
+  background-size: cover;
+  height: 100vh;
+}
+
+.login-header2 {
+    background-color: #ef4444; /* Primary red, matching EasyApply navbar */
+    padding-left: 1rem; /* Increased by 40% */
+    box-shadow: 0 5.6px 8.4px -1.4px rgba(0, 0, 0, 0.1), 0 2.8px 5.6px -1.4px rgba(0, 0, 0, 0.06); /* Increased by 40% */
+}
+
+.login-header-content2 {
+    max-width: 100%; /* Increased by 40% */
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.login-brand2 {
+    color: #ffffff;
+    font-size: 2.2rem; /* Increased by 40% */
+    font-weight: bold;
+}
+
+/* Main content and form styles */
+.login-main-content2 {
+    background-repeat: no-repeat;
+    background-size: cover;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.1rem; /* Increased by 40% */
+}
+
+.login-form-container2 {
+    background-color: rgba(255, 255, 255, 0.638); /* Transparency remains */
+    backdrop-filter: blur(11.2px); /* Increased by 40% */
+    -webkit-backdrop-filter: blur(11.2px); /* For Safari support, increased by 40% */
+    padding: 3.5rem; /* Increased by 40% */
+    border-radius: 21px; /* Increased by 40% */
+    box-shadow: 0 14px 28px -7px rgba(0, 0, 0, 0.15), 0 5.6px 8.4px -2.8px rgba(0, 0, 0, 0.08); /* Increased by 40% */
+    max-width: 560px; /* Increased by 40% */
+    width: 100%;
+    /* height: 100%; Removed fixed height to allow content to dictate height */
+    box-sizing: border-box; /* Include padding in width */
+}
+
+.login-title2 {
+    font-size: 2.45rem; /* Increased by 40% */
+    font-weight: 700;
+    margin-bottom: 2.8rem; /* Increased by 40% */
+    color: #ef4444; /* Red color as in the image */
+    text-align: center;
+}
+
+/* Form groups for email and password */
+.form-group2 {
+    margin-bottom: 1.75rem; /* Increased by 40% */
+}
+
+.form-group2:last-of-type {
+    margin-bottom: 2.1rem; /* Increased by 40% */
+}
+
+.form-label2 {
+    display: block;
+    color: #4a4a4a; /* Slightly darker text for labels */
+    font-size: 1.26rem; /* Increased by 40% */
+    font-weight: 500;
+    margin-bottom: 0.7rem; /* Increased by 40% */
+}
+
+.form-input2 {
+    background-color: #fcfcfc; /* Very light grey/off-white background */
+    border: 1.4px solid #e5e5e5; /* Increased by 40% */
+    border-radius: 7px; /* Increased by 40% */
+    width: calc(100% - 33.6px); /* (24px * 1.4) Adjusted for padding + border */
+    padding: 14px 16.8px; /* Increased by 40% */
+    color: #333;
+    line-height: 1.25; /* Line height typically doesn't scale linearly */
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-sizing: border-box; /* Include padding and border in width */
+}
+
+.form-input2:focus {
+    border-color: #ef4444; /* Red border on focus */
+    box-shadow: 0 0 0 4.2px rgba(239, 68, 68, 0.3); /* Increased by 40% */
+}
+
+/* Buttons container styles */
+.login-buttons-container2 {
+    display: flex;
+    justify-content: center; /* Center buttons horizontally */
+    gap: 1.4rem; /* Increased by 40% */
+    margin-top: 2.1rem; /* Increased by 40% */
+}
+
+/* Button styles */
+.login-button2 { /* This is the main "Login" button */
+    flex: 1; /* Allow button to grow */
+    max-width: 100%; /* Full width as seen in image */
+    background-color: #ef4444; /* Red button as in image */
+    color: #ffffff;
+    font-weight: bold;
+    padding: 16.8px 28px; /* Increased by 40% */
+    border-radius: 11.2px; /* Increased by 40% */
+    outline: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    text-decoration: none; /* For link-styled buttons */
+    display: inline-block; /* For link-styled buttons */
+}
+
+.login-button2:hover {
+    background-color: #d93d3d; /* Darker red on hover */
+    transform: translateY(-2.8px); /* Increased by 40% */
+}
+
+/* Specific style for signup button (present in HTML, but not in provided image) */
+.signup-button2 {
+    background-color: #4CAF50; /* A distinct green color for the signup button */
+    color: #ffffff;
+    font-weight: bold;
+    padding: 16.8px 28px; /* Increased by 40% */
+    border-radius: 11.2px; /* Increased by 40% */
+    outline: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    flex: 1; /* Allow button to grow */
+    max-width: 100%; /* Full width as needed */
+}
+
+.signup-button2:hover {
+    background-color: #45a049; /* Darker green on hover */
+    transform: translateY(-2.8px); /* Increased by 40% */
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+    .login-form-container2 {
+        padding: 2.1rem; /* Increased by 40% */
+        border-radius: 14px; /* Increased by 40% */
+    }
+    .form-group2 {
+        margin-bottom: 1.4rem; /* Increased by 40% */
+    }
+    .login-title2 {
+      color: #ef4444;
+        font-size: 1.96rem; /* Increased by 40% */
+        margin-bottom: 2.1rem; /* Increased by 40% */
+    }
+    .login-buttons-container2 {
+        flex-direction: column; /* Stack buttons vertically */
+        gap: 1.12rem; /* Increased by 40% */
+        margin-top: 2.1rem; /* Increased by 40% */
+    }
+    .login-button2, .signup-button2 { /* Apply to both buttons */
+        max-width: 100%;
+        padding: 14px 21px; /* Increased by 40% */
+        font-size: 1.4rem; /* Increased by 40% */
+    }
+    .form-label2 {
+        font-size: 1.12rem; /* Increased by 40% */
+    }
+    .form-input2 {
+        padding: 11.2px 14px; /* Increased by 40% */
+        font-size: 1.19rem; /* Increased by 40% */
+    }
+}
+
+/* Responsive adjustments for screens below 400px */
+@media (max-width: 399px) {
+    .login-form-container2 {
+        padding: 1.5rem; /* Reduced padding for very small screens */
+        border-radius: 10px; /* Reduced border-radius */
+        max-width: 95%; /* Allow it to be almost full width on very small screens */
+    }
+    .login-title2 {
+      color: #ef4444;
+        font-size: 1.8rem; /* Reduced font size for title */
+        margin-bottom: 1.8rem; /* Reduced margin */
+    }
+    .form-group2 {
+        margin-bottom: 1rem; /* Reduced margin between groups */
+    }
+    .form-label2 {
+        font-size: 0.95rem; /* Reduced font size for labels */
+        margin-bottom: 0.4rem; /* Reduced margin */
+    }
+    .form-input2 {
+        padding: 10px 12px; /* Reduced padding for inputs */
+        font-size: 1rem; /* Reduced font size for inputs */
+    }
+    .login-buttons-container2 {
+        gap: 0.8rem; /* Reduced gap between buttons */
+        margin-top: 1.5rem; /* Reduced margin */
+    }
+    .login-button2, .signup-button2 {
+        padding: 10px 15px; /* Reduced padding for buttons */
+        font-size: 1rem; /* Reduced font size for buttons */
+    }
+}
